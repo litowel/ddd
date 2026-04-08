@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Building2, Home, Building, Map, Globe2, CreditCard, Landmark, Phone, Play, Pause } from 'lucide-react';
+import { Building2, Home, Building, Map, Globe2, CreditCard, Landmark, Phone, Play, Pause, Maximize2, User, Zap, Briefcase, DollarSign, Leaf, Users, ShieldAlert, GraduationCap, Gift } from 'lucide-react';
 
 // --- Cinematic Ad Component ---
 const scenes = [
@@ -165,10 +165,90 @@ function CinematicAd() {
   );
 }
 
+// --- Benefits Slider Component ---
+const benefitSlides = [
+  { category: "For Individuals", title: "Dream Homes Made Real", desc: "Affordable, stylish, and ready to move in within weeks, not years.", icon: User },
+  { category: "For Individuals", title: "Off-Grid Freedom", desc: "Solar-ready designs perfect for remote living and self-sufficiency.", icon: Zap },
+  { category: "For Individuals", title: "Expandable Living", desc: "Start small and seamlessly add modular units as your family grows.", icon: Maximize2 },
+  { category: "For Individuals", title: "Modern Aesthetics", desc: "Enjoy floor-to-ceiling glass, premium finishes, and open-plan layouts.", icon: Home },
+  { category: "For Businesses", title: "Retail Ready", desc: "Launch your boutique, cafe, or showroom instantly with striking designs.", icon: Briefcase },
+  { category: "For Businesses", title: "Mobile Pop-ups", desc: "Relocate your business effortlessly to wherever your customers are.", icon: Map },
+  { category: "For Businesses", title: "Low Overhead", desc: "Skip expensive commercial leases and own your physical storefront.", icon: DollarSign },
+  { category: "For Businesses", title: "Custom Branding", desc: "Exteriors and layouts fully tailored to match your brand identity.", icon: Landmark },
+  { category: "For Companies", title: "Employee Housing", desc: "Provide comfortable, scalable accommodations for your workforce.", icon: Building2 },
+  { category: "For Companies", title: "Remote Sites", desc: "The perfect durable solution for mining, construction, or agricultural sites.", icon: Globe2 },
+  { category: "For Companies", title: "Rapid Expansion", desc: "Deploy new branch offices or facilities in record time.", icon: Building },
+  { category: "For Companies", title: "Eco-Corporate", desc: "Boost your ESG score with sustainable, repurposed infrastructure.", icon: Leaf },
+  { category: "For Communities", title: "Affordable Estates", desc: "Master-planned, high-quality neighborhoods accessible to everyone.", icon: Users },
+  { category: "For Communities", title: "Disaster Relief", desc: "Rapidly deployable, dignified emergency housing when it matters most.", icon: ShieldAlert },
+  { category: "For Communities", title: "Student Housing", desc: "Cost-effective, high-density living solutions for universities.", icon: GraduationCap },
+  { category: "For Communities", title: "Smart Cities", desc: "Integrated technology for modern, connected communal living.", icon: Map },
+  { category: "Global Reach", title: "Worldwide Shipping", desc: "We deliver our modular solutions to any port, anywhere in the world.", icon: Globe2 },
+  { category: "Unbeatable Price", title: "From Only $5,000", desc: "Experience premium architectural quality at a fraction of traditional costs.", icon: DollarSign },
+  { category: "Exclusive Offer", title: "Buy 2, Get 1 Free", desc: "Maximize your investment instantly with our limited-time promotion.", icon: Gift },
+  { category: "Financial Freedom", title: "Flexible Payments", desc: "Tailored financing plans designed to fit your budget without stress.", icon: CreditCard }
+];
+
+function BenefitsSlider() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % benefitSlides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const CurrentIcon = benefitSlides[current].icon;
+
+  return (
+    <div className="relative w-full aspect-[2/3] bg-gradient-to-br from-slate-800 to-slate-900 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-4 border-slate-700 overflow-hidden flex flex-col">
+      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#ffffff 2px, transparent 2px)', backgroundSize: '24px 24px' }}></div>
+      
+      {/* Header */}
+      <div className="absolute top-0 left-0 right-0 p-6 z-20 flex justify-between items-center">
+        <span className="px-3 py-1 bg-black/50 backdrop-blur-md rounded-full text-amber-400 text-xs font-bold tracking-widest uppercase border border-white/10">
+          {benefitSlides[current].category}
+        </span>
+        <span className="text-white/50 text-sm font-mono font-medium bg-black/30 px-3 py-1 rounded-full backdrop-blur-md">
+          {current + 1} / {benefitSlides.length}
+        </span>
+      </div>
+
+      {/* Content */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current}
+          initial={{ opacity: 0, scale: 0.95, y: 10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 1.05, y: -10 }}
+          transition={{ duration: 0.5 }}
+          className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center z-10"
+        >
+           <div className="w-28 h-28 rounded-full bg-amber-500/10 flex items-center justify-center mb-8 border border-amber-500/20 shadow-[0_0_30px_rgba(245,158,11,0.15)]">
+             <CurrentIcon className="w-14 h-14 text-amber-400" />
+           </div>
+           <h3 className="text-3xl md:text-4xl font-serif font-bold text-white mb-6 leading-tight">{benefitSlides[current].title}</h3>
+           <p className="text-slate-300 text-lg md:text-xl leading-relaxed font-light">{benefitSlides[current].desc}</p>
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Progress Bar */}
+      <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-slate-900 z-20">
+        <motion.div
+          key={`progress-${current}`}
+          initial={{ width: "0%" }}
+          animate={{ width: "100%" }}
+          transition={{ duration: 4, ease: "linear" }}
+          className="h-full bg-amber-500"
+        />
+      </div>
+    </div>
+  );
+}
+
 // --- Main App ---
 export default function App() {
-  const [posterError, setPosterError] = useState(false);
-
   return (
     <div className="min-h-screen bg-[#faf9f6] text-slate-900 font-sans selection:bg-amber-500 selection:text-white">
       {/* Navigation */}
@@ -374,7 +454,7 @@ export default function App() {
               </motion.a>
             </div>
 
-            {/* Right: The Poster Image */}
+            {/* Right: The Benefits Slider */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95, rotate: 2 }}
               whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -383,24 +463,7 @@ export default function App() {
               className="relative mx-auto w-full max-w-md"
             >
               <div className="absolute inset-0 bg-amber-500/20 blur-3xl rounded-[2rem]"></div>
-              {!posterError ? (
-                <img 
-                  src="/promo-poster.jpg" 
-                  alt="Buy 2 Get 1 Free Container Houses Promotional Poster" 
-                  className="relative w-full h-auto rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-4 border-slate-800"
-                  onError={() => setPosterError(true)}
-                />
-              ) : (
-                <div className="relative w-full aspect-[2/3] bg-slate-800 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-4 border-dashed border-slate-600 flex flex-col items-center justify-center p-8 text-center">
-                  <div className="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mb-4">
-                    <Building2 className="w-8 h-8 text-slate-400" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Poster Placeholder</h3>
-                  <p className="text-slate-400 text-sm">
-                    Upload your image to the <code className="text-amber-400 font-mono">public</code> folder and name it <code className="text-amber-400 font-mono">promo-poster.jpg</code> to see it here.
-                  </p>
-                </div>
-              )}
+              <BenefitsSlider />
             </motion.div>
 
           </div>
